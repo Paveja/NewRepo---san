@@ -1,23 +1,59 @@
 revolte:
-  version: "1.0"
-  project: demo-projs
-  appName: node-app
+  version: '1.0'
+  project: New Project
+  appName: Test app san
+  workflow:
+    developerWorkflow:
+      enabled: true
   env:
-    qa:
+    staging:
       branch: main
       services:
         rid_1:
-          type: WEB_SERVICE
-          name: web_service
-          entryPoint: app.js
+          type: WEB_APP
+          name: web-app_service
+          entryPoint: index.js
           properties:
-            health: /user-vault/health
-            loadBalancerMode: 'shared'
-            port: 8080
+            indexPage: index.html
+            errorPage: error.html
+            enableCdn: false
             variables:
               BASE_URL: /api/v1
-              INFO: "#{info}"
-          specifications:
-            cpu: 2
-            memory: 2
-            storage: 30
+    qa:
+      branch: main
+      services:
+        rid_2:
+          type: WEB_APP
+          name: web-app_service
+          entryPoint: index.js
+          properties:
+            indexPage: index.html
+            errorPage: error.html
+            enableCdn: false
+            variables:
+              BASE_URL: /api/v1
+    production:
+      branch: main
+      services:
+        rid_1:
+          type: WEB_APP
+          name: web-app_service
+          entryPoint: index.js
+          properties:
+            indexPage: index.html
+            errorPage: error.html
+            enableCdn: false
+            variables:
+              BASE_URL: /api/v1
+    preview:
+      services:
+        rid_1:
+          type: WEB_APP
+          name: web-app_service
+          entryPoint: index.js
+          properties:
+            indexPage: index.html
+            errorPage: error.html
+            enableCdn: false
+            variables:
+              BASE_URL: /api/v1
